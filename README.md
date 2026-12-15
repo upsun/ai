@@ -1,13 +1,13 @@
 # Upsun plugin for AI coding agents
 
-Upsun plugin for AI coding agents and IDEs. Manage [Upsun](https://upsun.com) projects with skills and an MCP server. The plugin lives in `plugins/upsun/` and can be shared across multiple agents. Plugins are available for Claude Code and Cursor, with skill-based integration for other IDEs and agents via [skills.sh](https://skills.sh).
+Upsun plugin for AI coding agents and IDEs. Manage [Upsun](https://upsun.com) projects with skills and two MCP servers. The plugin lives in `plugins/upsun/` and can be shared across multiple agents. Plugins are available for Claude Code and Cursor, with skill-based integration for other IDEs and agents via [skills.sh](https://skills.sh).
 
 ## What's included
 
 | Component | Location | Description |
 |-----------|----------|-------------|
 | **Skills** | `plugins/upsun/skills/` | `upsun` – workflow guide for deployments, environments, backups, databases, and more, with a config reference |
-| **MCP Server** | `plugins/upsun/.mcp.json` | Natural-language infrastructure management via [Upsun MCP](https://developer.upsun.com/docs/get-started/ai/using-the-mcp) |
+| **MCP Servers** | `plugins/upsun/.mcp.json` | `upsun` – infrastructure management via the [Upsun MCP server](https://developer.upsun.com/docs/get-started/ai/using-the-mcp). `upsun-docs` – search in the Upsun documentation |
 
 ## Installation
 
@@ -98,11 +98,16 @@ Add Upsun CLI permissions to your agent's settings. For Claude Code, create or e
 
 For global permissions, edit `~/.claude/settings.json` with the same structure. For other IDEs, refer to your agent's documentation for configuring permissions.
 
-### MCP Server (Optional)
+### MCP Servers (Optional)
 
-The plugin includes the [Upsun MCP Server](https://developer.upsun.com/docs/get-started/ai/using-the-mcp) for natural-language infrastructure management.
+The plugin includes two MCP servers:
 
-It authenticates via OAuth2 by default. In Claude Code, you can sign in via the `/plugin` menu.
+| Server | URL | Use | Authentication |
+|--------|-----|-----|----------------|
+| `upsun` | `https://mcp.upsun.com/mcp` | Natural-language infrastructure management with the [Upsun MCP Server](https://developer.upsun.com/docs/get-started/ai/using-the-mcp) | OAuth2 or API token |
+| `upsun-docs` | `https://developer.upsun.com/mcp` | Search in the Upsun documentation | None |
+
+The `upsun` server authenticates via OAuth2 by default. In Claude Code, you can sign in via the `/plugin` menu.
 
 To use an API token instead, set the `UPSUN_API_TOKEN` environment variable to an Upsun API token (generate one in [Upsun Console](https://console.upsun.com) → Account settings):
 
@@ -176,7 +181,7 @@ All plugin components live inside `plugins/upsun/`. When adding new functionalit
 plugins/upsun/
 ├── .claude-plugin/
 │   └── plugin.json        # Plugin manifest
-├── .mcp.json              # MCP server configuration
+├── .mcp.json              # MCP server configuration (upsun, upsun-docs)
 └── skills/
     └── upsun/             # Upsun skill
 ```
