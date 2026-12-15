@@ -1,0 +1,28 @@
+name: Validate Plugin
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-plugin:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Claude Code
+      run: |
+        curl -fsSL https://claude.ai/install.sh | bash
+        echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+    - name: Validate the marketplace manifest
+      run: claude plugin validate .
+
+    # Only the plugin directory check reads .mcp.json.
+    - name: Validate the upsun plugin
+      run: claude plugin validate plugins/upsun
